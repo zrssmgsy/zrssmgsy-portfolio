@@ -1,5 +1,9 @@
 @import 'tailwindcss';
 
+@theme {
+  --breakpoint-lg: 60rem; /* 960px, so phone "Desktop site" gets the desktop layout */
+}
+
 @custom-variant dark (&:where(.dark, .dark *));
 
 @theme inline {
