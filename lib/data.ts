@@ -29,7 +29,7 @@ export type Project = {
 
 export const PROJECTS: Project[] = [
   {
-    title: 'PunoWatch',
+    title: 'Seedling Survival Monitor - PunoWatch',
     tech: ['React', 'PHP', 'MySQL'],
     description:
       'A full-stack movie streaming/watchlist app. Users can browse movies, search, and save favorites. Built REST API with PHP and MySQL for user accounts and watchlist data.',
