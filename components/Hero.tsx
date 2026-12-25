@@ -84,7 +84,7 @@ export default function Hero() {
 
           <div>
             <h1 className="text-balance text-4xl font-extrabold tracking-tight sm:text-5xl lg:text-6xl">
-              Hi, I&apos;m <span className="text-brand">Zoross Magsayo</span>
+              <span className="text-3xl sm:text-4xl lg:text-5xl">Hi, I&apos;m</span>{' '}<span className="text-brand"><br />Zoross Magsayo</span>
             </h1>
             <p className="mt-3 text-xl font-semibold text-muted-foreground sm:text-2xl">Aspiring Full-Stack Developer</p>
           </div>

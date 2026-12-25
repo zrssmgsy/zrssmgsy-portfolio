@@ -48,7 +48,7 @@ export const PROJECTS: Project[] = [
   },
   {
     title: 'Cafe Reservation System - Ember Oak Cafe',
-    tech: ['React', 'JavaScript', 'Tailwind CSS'],
+    tech: ['React', 'Vite', 'JavaScript'],
     description:
       'A cafe reservation website with table booking form, menu display, and responsive design for mobile and desktop.',
     live: 'https://emberoakcafe.vercel.app',
