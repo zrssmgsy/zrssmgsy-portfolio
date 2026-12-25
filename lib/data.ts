@@ -32,7 +32,7 @@ export const PROJECTS: Project[] = [
     title: 'Seedling Survival Monitor - PunoWatch',
     tech: ['React', 'PHP', 'MySQL'],
     description:
-      'A web-based seedling survival monitor for reforestation teams. Map every planting site in one place, record each planting, log visits, and track survival rates at a glance. Built with React, PHP & MySQL with role-based access for Officers and Volunteers.',
+      'A web-based seedling survival monitor for reforestation teams. Map planting sites, record plantings, log visits, and track survival rates at a glance.',
     live: 'https://punowatch.freedev.app',
     code: 'https://github.com/zrssmgsy/punowatch-web-based',
     image: 'https://i.postimg.cc/ZYMTN8fd/Screenshot-2026-12-25-123708.png',
