@@ -78,7 +78,7 @@ export default function Hero() {
           className="flex flex-col items-start gap-5"
         >
           <div className="inline-flex items-center gap-2.5 rounded-full border border-border bg-card px-3.5 py-1.5 text-sm font-medium">
-            <span className="status-blink size-2.5 rounded-full bg-green-500" aria-hidden="true" />
+            <span className="live-indicator size-2.5 rounded-full bg-green-500" aria-hidden="true" />
             Open to Internship / Junior Developer Role
           </div>
 
