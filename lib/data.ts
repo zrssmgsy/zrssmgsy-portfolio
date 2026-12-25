@@ -39,7 +39,7 @@ export const PROJECTS: Project[] = [
   },
   {
     title: 'E-Commerce Demo Store - Northfield Store',
-    tech: ['React', 'Next.js', 'Tailwind CSS'],
+    tech: ['Next.js', 'TypeScript', 'Tailwind CSS'],
     description:
       'A responsive e-commerce demo store with product listing, product filter, cart, and checkout UI. Focused on clean UI and fast loading.',
     live: 'https://northfield-store.vercel.app',
@@ -48,7 +48,7 @@ export const PROJECTS: Project[] = [
   },
   {
     title: 'Cafe Reservation System - Ember Oak Cafe',
-    tech: ['Next.js', 'TypeScript', 'Tailwind CSS'],
+    tech: ['React', 'JavaScript', 'Tailwind CSS'],
     description:
       'A cafe reservation website with table booking form, menu display, and responsive design for mobile and desktop.',
     live: 'https://emberoakcafe.vercel.app',
