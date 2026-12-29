@@ -48,12 +48,12 @@ function ProjectCard({ project, featured = false }: ProjectCardProps) {
 
           <p className="text-pretty text-sm leading-relaxed text-muted-foreground sm:text-base">{project.description}</p>
 
-          <div className="mt-auto flex flex-wrap gap-3 pt-2">
+          <div className="mt-auto flex flex-nowrap gap-2 pt-2 sm:gap-3">
             <a
               href={project.live}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex h-10 items-center gap-2 rounded-lg bg-[#1E3A8A] px-4 text-sm font-semibold text-white transition-colors hover:bg-[#1e40af] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#60A5FA] dark:bg-[#60A5FA] dark:text-[#0F172A] dark:hover:bg-[#93C5FD]"
+              className="inline-flex h-10 min-w-0 flex-1 items-center justify-center gap-1 whitespace-nowrap rounded-lg bg-[#1E3A8A] px-2 text-xs font-semibold text-white transition-colors hover:bg-[#1e40af] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#60A5FA] dark:bg-[#60A5FA] dark:text-[#0F172A] dark:hover:bg-[#93C5FD] sm:flex-none sm:gap-2 sm:px-4 sm:text-sm"
             >
               <ExternalLink className="size-4" aria-hidden="true" />
               Live Demo
@@ -63,7 +63,7 @@ function ProjectCard({ project, featured = false }: ProjectCardProps) {
               href={project.code}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex h-10 items-center gap-2 rounded-lg border border-border bg-card px-4 text-sm font-semibold transition-colors hover:bg-muted focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#60A5FA]"
+              className="inline-flex h-10 min-w-0 flex-1 items-center justify-center gap-1 whitespace-nowrap rounded-lg border border-border bg-card px-2 text-xs font-semibold transition-colors hover:bg-muted focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#60A5FA] sm:flex-none sm:gap-2 sm:px-4 sm:text-sm"
             >
               <GithubIcon className="size-4" />
               GitHub Code
@@ -130,7 +130,7 @@ export default function Projects() {
           </button>
 
           <div
-            className="relative h-[35rem] touch-pan-y overflow-hidden sm:h-[42rem]"
+            className="relative touch-pan-y overflow-hidden"
             aria-label="Projects carousel. Use the arrow keys to change projects."
             tabIndex={0}
             onKeyDown={handleKeyDown}
@@ -144,7 +144,7 @@ export default function Projects() {
               return (
                 <div
                   key={project.title}
-                  className={`absolute left-[var(--slide-left-mobile)] top-0 h-full w-[85%] transition-[left,transform,opacity,filter] duration-500 ease-in-out sm:left-[var(--slide-left-desktop)] sm:w-[68%] ${isActive ? 'z-10 opacity-100 blur-0' : 'z-0 cursor-pointer opacity-40 blur-[1.5px]'}`}
+                  className={`${isActive ? 'relative' : 'absolute'} left-[var(--slide-left-mobile)] top-0 w-[85%] transition-[left,transform,opacity,filter] duration-500 ease-in-out sm:left-[var(--slide-left-desktop)] sm:w-[68%] ${isActive ? 'z-10 opacity-100 blur-0' : 'z-0 h-full cursor-pointer opacity-40 blur-[1.5px]'}`}
                   style={{
                     transform: `translateX(-50%) scale(${isActive ? 1 : 0.95})`,
                     '--slide-left-mobile': `calc(50% + ${offset * 85}%)`,
