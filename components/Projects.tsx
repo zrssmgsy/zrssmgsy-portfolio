@@ -24,7 +24,7 @@ function ProjectCard({ project, featured = false }: ProjectCardProps) {
         )}
       </WindowBar>
 
-      <div className="grid flex-1 lg:grid-cols-2">
+      <div className="flex flex-1 flex-col">
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img
           src={project.image}
@@ -32,7 +32,7 @@ function ProjectCard({ project, featured = false }: ProjectCardProps) {
           width={800}
           height={450}
           loading="lazy"
-          className="aspect-video w-full border-b border-border object-cover object-top lg:aspect-auto lg:h-full lg:border-b-0 lg:border-r"
+          className="aspect-video w-full border-b border-border object-cover object-top"
         />
 
         <div className="flex flex-1 flex-col gap-4 p-5 sm:p-6">
@@ -130,7 +130,7 @@ export default function Projects() {
           </button>
 
           <div
-            className="relative h-[35rem] touch-pan-y overflow-hidden sm:h-[31rem]"
+            className="relative h-[35rem] touch-pan-y overflow-hidden sm:h-[42rem]"
             aria-label="Projects carousel. Use the arrow keys to change projects."
             tabIndex={0}
             onKeyDown={handleKeyDown}
