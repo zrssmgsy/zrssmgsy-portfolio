@@ -1,4 +1,7 @@
-import { ExternalLink } from 'lucide-react'
+'use client'
+
+import { useRef, useState, type CSSProperties, type KeyboardEvent, type PointerEvent } from 'react'
+import { ChevronLeft, ChevronRight, ExternalLink } from 'lucide-react'
 import { PROJECTS } from '@/lib/data'
 import type { Project } from '@/lib/data'
 import { GithubIcon } from './Icons'
@@ -12,11 +15,7 @@ type ProjectCardProps = {
 
 function ProjectCard({ project, featured = false }: ProjectCardProps) {
   return (
-    <article
-      className={`flex h-full overflow-hidden rounded-2xl border bg-card shadow-md shadow-black/5 transition-shadow hover:shadow-xl hover:shadow-black/10 ${
-        featured ? 'border-[#1E3A8A] dark:border-[#60A5FA]' : 'border-border'
-      } flex-col`}
-    >
+    <article className={`flex h-full flex-col overflow-hidden rounded-2xl border bg-card shadow-xl shadow-black/10 ${featured ? 'border-[#1E3A8A] dark:border-[#60A5FA]' : 'border-border'}`}>
       <WindowBar>
         {featured && (
           <span className="ml-auto rounded-full bg-[#1E3A8A] px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-widest text-white dark:bg-[#60A5FA] dark:text-[#0F172A]">
@@ -25,7 +24,7 @@ function ProjectCard({ project, featured = false }: ProjectCardProps) {
         )}
       </WindowBar>
 
-      <div className={featured ? 'grid flex-1 lg:grid-cols-2' : 'flex flex-1 flex-col'}>
+      <div className="flex flex-1 flex-col">
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img
           src={project.image}
@@ -33,30 +32,21 @@ function ProjectCard({ project, featured = false }: ProjectCardProps) {
           width={800}
           height={450}
           loading="lazy"
-          className={`w-full border-b border-border object-cover object-top ${
-            featured ? 'aspect-video lg:aspect-auto lg:h-full lg:border-b-0 lg:border-r' : 'aspect-video'
-          }`}
+          className="aspect-video w-full border-b border-border object-cover object-top"
         />
 
         <div className="flex flex-1 flex-col gap-4 p-5 sm:p-6">
-          <h3 className={`font-extrabold tracking-tight ${featured ? 'text-2xl sm:text-3xl' : 'text-lg sm:text-xl'}`}>
-            {project.title}
-          </h3>
+          <h3 className="text-2xl font-extrabold tracking-tight sm:text-3xl">{project.title}</h3>
 
           <ul className="flex flex-wrap gap-2">
-            {project.tech.map((t) => (
-              <li
-                key={t}
-                className="rounded-full bg-brand-soft px-2.5 py-1 text-xs font-semibold text-brand"
-              >
-                {t}
+            {project.tech.map((tech) => (
+              <li key={tech} className="rounded-full bg-brand-soft px-2.5 py-1 text-xs font-semibold text-brand">
+                {tech}
               </li>
             ))}
           </ul>
 
-          <p className="text-pretty text-sm leading-relaxed text-muted-foreground sm:text-base">
-            {project.description}
-          </p>
+          <p className="text-pretty text-sm leading-relaxed text-muted-foreground sm:text-base">{project.description}</p>
 
           <div className="mt-auto flex flex-wrap gap-3 pt-2">
             <a
@@ -87,7 +77,40 @@ function ProjectCard({ project, featured = false }: ProjectCardProps) {
 }
 
 export default function Projects() {
-  const [featured, ...others] = PROJECTS
+  const [activeIndex, setActiveIndex] = useState(0)
+  const startX = useRef<number | null>(null)
+  const didDrag = useRef(false)
+  const projectCount = PROJECTS.length
+
+  function move(direction: number) {
+    setActiveIndex((current) => (current + direction + projectCount) % projectCount)
+  }
+
+  function relativePosition(index: number) {
+    const forward = (index - activeIndex + projectCount) % projectCount
+    return forward > projectCount / 2 ? forward - projectCount : forward
+  }
+
+  function handlePointerDown(event: PointerEvent<HTMLDivElement>) {
+    startX.current = event.clientX
+    didDrag.current = false
+    event.currentTarget.setPointerCapture(event.pointerId)
+  }
+
+  function handlePointerUp(event: PointerEvent<HTMLDivElement>) {
+    if (startX.current === null) return
+    const distance = event.clientX - startX.current
+    if (Math.abs(distance) > 45) {
+      didDrag.current = true
+      move(distance < 0 ? 1 : -1)
+    }
+    startX.current = null
+  }
+
+  function handleKeyDown(event: KeyboardEvent<HTMLDivElement>) {
+    if (event.key === 'ArrowLeft') move(-1)
+    if (event.key === 'ArrowRight') move(1)
+  }
 
   return (
     <section id="projects" className="border-t border-border py-20 sm:py-24">
@@ -96,17 +119,83 @@ export default function Projects() {
           <h2 className="text-3xl font-extrabold tracking-tight sm:text-4xl">Projects</h2>
         </Reveal>
 
-        <div className="mt-10 flex flex-col gap-6">
-          <Reveal>
-            <ProjectCard project={featured} featured />
-          </Reveal>
-          <div className="grid gap-6 md:grid-cols-2">
-            {others.map((project, i) => (
-              <Reveal key={project.title} delay={i * 0.12} className="h-full">
-                <ProjectCard project={project} />
-              </Reveal>
-            ))}
+        <div className="relative mt-10">
+          <button
+            type="button"
+            aria-label="Previous project"
+            onClick={() => move(-1)}
+            className="absolute left-0 top-1/2 z-20 flex size-11 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full border border-border bg-card text-foreground shadow-lg transition hover:scale-105 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1E3A8A] sm:left-2"
+          >
+            <ChevronLeft className="size-5" aria-hidden="true" />
+          </button>
+
+          <div
+            className="relative h-[35rem] touch-pan-y overflow-hidden sm:h-[42rem]"
+            aria-label="Projects carousel. Use the arrow keys to change projects."
+            tabIndex={0}
+            onKeyDown={handleKeyDown}
+            onPointerDown={handlePointerDown}
+            onPointerUp={handlePointerUp}
+            onPointerCancel={() => { startX.current = null }}
+          >
+            {PROJECTS.map((project, index) => {
+              const offset = relativePosition(index)
+              const isActive = offset === 0
+              return (
+                <div
+                  key={project.title}
+                  className={`absolute left-[var(--slide-left-mobile)] top-0 h-full w-[85%] transition-[left,transform,opacity,filter] duration-500 ease-in-out sm:left-[var(--slide-left-desktop)] sm:w-[68%] ${isActive ? 'z-10 opacity-100 blur-0' : 'z-0 cursor-pointer opacity-40 blur-[1.5px]'}`}
+                  style={{
+                    transform: `translateX(-50%) scale(${isActive ? 1 : 0.95})`,
+                    '--slide-left-mobile': `calc(50% + ${offset * 85}%)`,
+                    '--slide-left-desktop': `calc(50% + ${offset * 68}%)`,
+                  } as CSSProperties}
+                  onClick={(event) => {
+                    if (didDrag.current) {
+                      didDrag.current = false
+                      return
+                    }
+                    if (!isActive && !(event.target instanceof Element && event.target.closest('a'))) {
+                      setActiveIndex(index)
+                    }
+                  }}
+                  onKeyDown={(event) => {
+                    if (!isActive && (event.key === 'Enter' || event.key === ' ')) {
+                      event.preventDefault()
+                      setActiveIndex(index)
+                    }
+                  }}
+                  role={!isActive ? 'button' : undefined}
+                  tabIndex={!isActive ? 0 : undefined}
+                  aria-label={!isActive ? `Show ${project.title}` : undefined}
+                >
+                  <ProjectCard project={project} featured={index === 0} />
+                </div>
+              )
+            })}
           </div>
+
+          <button
+            type="button"
+            aria-label="Next project"
+            onClick={() => move(1)}
+            className="absolute right-0 top-1/2 z-20 flex size-11 translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full border border-border bg-card text-foreground shadow-lg transition hover:scale-105 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1E3A8A] sm:right-2"
+          >
+            <ChevronRight className="size-5" aria-hidden="true" />
+          </button>
+        </div>
+
+        <div className="mt-6 flex items-center justify-center gap-2" role="group" aria-label="Choose a project">
+          {PROJECTS.map((project, index) => (
+            <button
+              key={project.title}
+              type="button"
+              aria-label={`Show project ${index + 1}: ${project.title}`}
+              aria-current={index === activeIndex ? 'true' : undefined}
+              onClick={() => setActiveIndex(index)}
+              className={`h-2.5 rounded-full transition-all duration-300 ${index === activeIndex ? 'w-8 bg-[#1E3A8A]' : 'w-2.5 bg-border hover:bg-muted-foreground/50'}`}
+            />
+          ))}
         </div>
       </div>
     </section>
