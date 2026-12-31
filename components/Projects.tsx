@@ -92,9 +92,11 @@ export default function Projects() {
   }
 
   function handlePointerDown(event: PointerEvent<HTMLDivElement>) {
+    // Let links keep their native click behavior. Capturing the pointer here
+    // can retarget the release and prevent links from opening in a new tab.
+    if ((event.target as Element).closest('a')) return
     startX.current = event.clientX
     didDrag.current = false
-    event.currentTarget.setPointerCapture(event.pointerId)
   }
 
   function handlePointerUp(event: PointerEvent<HTMLDivElement>) {
